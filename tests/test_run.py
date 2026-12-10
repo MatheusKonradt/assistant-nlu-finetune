@@ -3,9 +3,9 @@
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from nlu.pipeline import Result
+from nlu.joint.pipeline import Result
 from nlu.run import main, result_dict, show
-from nlu.timeparse.tagger import TimeRuntime
+from nlu.time.runtime import TimeRuntime
 
 NOW = datetime(2026, 11, 25, 16, 0, tzinfo=ZoneInfo("America/Sao_Paulo"))
 

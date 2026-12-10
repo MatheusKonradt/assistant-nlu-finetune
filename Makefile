@@ -1,4 +1,4 @@
-.PHONY: run test test-model train-nlu export-nlu train-time export-time bench golden lint
+.PHONY: run test test-model train-joint export-joint train-time export-time bench golden lint
 
 export NLU_MODEL_DIR ?= $(CURDIR)/out/onnx
 UV := uv
@@ -12,34 +12,34 @@ run:
 test:
 	$(UV) run pytest -m "not model"
 
-# Parity with the golden fixture, speed and memory (needs make train-nlu export-nlu)
+# Parity with the golden fixture, speed and memory (needs make train-joint export-joint)
 test-model:
 	$(UV) run pytest -m model
 
 # Fine-tune the joint model (intent, slots, split). The first run installs torch (about 5 GB). Output: out/joint
-train-nlu:
-	$(UV) run --group train python -m nlu.train
+train-joint:
+	$(UV) run --group train python -m nlu.joint.train
 
 # Export to ONNX: out/onnx/joint.onnx and joint.int8.onnx
-export-nlu:
-	$(UV) run --group train python -m nlu.export
+export-joint:
+	$(UV) run --group train python -m nlu.joint.export
 
 # Fine-tune the time-phrase tagger. TIME_FREEZE_LAYERS=6 trains only the top layers (less GPU memory)
 train-time:
-	$(UV) run --group train python -m nlu.time_train
+	$(UV) run --group train python -m nlu.time.train
 
 # Export the tagger: out/onnx/time.int8.onnx
 export-time:
-	$(UV) run --group train python -m nlu.time_export
+	$(UV) run --group train python -m nlu.time.export
 
 # Load time, RAM, speed and accuracy, per device; then the time parser
 bench:
-	$(UV) run python -m nlu.bench $(ARGS)
-	@if [ -f "$(NLU_MODEL_DIR)/time.int8.onnx" ]; then $(UV) run python -m nlu.time_bench; else echo "no time.int8.onnx: make train-time export-time"; fi
+	$(UV) run python -m nlu.joint.bench $(ARGS)
+	@if [ -f "$(NLU_MODEL_DIR)/time.int8.onnx" ]; then $(UV) run python -m nlu.time.bench; else echo "no time.int8.onnx: make train-time export-time"; fi
 
-# Refresh tests/fixtures/golden.json after a new training
+# Refresh tests/joint/fixtures/golden.json after a new training
 golden:
-	$(UV) run python -m nlu.golden
+	$(UV) run python -m nlu.joint.golden
 
 lint:
 	$(UV) run ruff check src tests

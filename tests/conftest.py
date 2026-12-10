@@ -13,11 +13,11 @@ def pytest_collection_modifyitems(config, items):
     no_model = not (MODEL_DIR / "joint.int8.onnx").exists()
     for item in items:
         if "model" in item.keywords and no_model:
-            item.add_marker(pytest.mark.skip(reason=f"no model files in {MODEL_DIR} (make train-nlu export-nlu)"))
+            item.add_marker(pytest.mark.skip(reason=f"no model files in {MODEL_DIR} (make train-joint export-joint)"))
 
 
 @pytest.fixture(scope="session")
 def cpu_runtime():
-    from nlu.runtime import Runtime
+    from nlu.joint.runtime import Runtime
 
     return Runtime(str(MODEL_DIR), "cpu", 4)
