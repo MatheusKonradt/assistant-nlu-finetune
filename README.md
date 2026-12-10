@@ -111,6 +111,87 @@ make run TEXT="adiciona arroz e tira o leite" ARGS="--json"
 
 `ARGS` takes `--json`, `--device auto|gpu|cpu`, `--model-dir DIR`, `--now 2026-11-25T16:00` (the "now" of the time parser) and `--verbose`. The first sentence takes about 1.5 s (the model loads); the next ones take a few ms.
 
+### Examples, one per intent
+
+Real output of the trained models. The examples use `ARGS="--now 2026-11-25T16:00 --device cpu"`, so "now" is Wednesday 2026-11-25 16:00 (São Paulo) and the dates do not change. The time in ms includes the load of the model, because each `make run` is a new process.
+
+`add_items`: items, an optional quantity, and the list name.
+
+```
+$ make run TEXT="adiciona 2 kg de arroz e feijão na lista do mercado"
+intent  add_items  (confidence 0.999, classified, cpu, 221.4 ms)
+  QTY   '2 kg'
+  ITEM  'arroz'
+  ITEM  'feijão'
+  LIST  'mercado'
+```
+
+`remove_items`:
+
+```
+$ make run TEXT="tira o leite da lista de compras"
+intent  remove_items  (confidence 0.998, classified, cpu, 217.2 ms)
+  ITEM  'leite'
+  LIST  'compras'
+```
+
+`show_list`:
+
+```
+$ make run TEXT="o que tem na lista da feira?"
+intent  show_list  (confidence 0.997, classified, cpu, 208.2 ms)
+  LIST  'feira'
+```
+
+`set_reminder`: a task and a time. The time tagger turns the `TIME` slot into a date.
+
+```
+$ make run TEXT="me lembra de ligar pro dentista sexta às 15h30"
+intent  set_reminder  (confidence 0.999, classified, cpu, 221.7 ms)
+  TASK  'ligar pro dentista'
+  TIME  'sexta às 15h30'  -> 2026-11-27 15:30 Fri
+```
+
+A reminder with only a time is complete. A reminder with no time gets `missing: TIME` (the app asks "when?").
+
+```
+$ make run TEXT="me avisa em 20 minutos"
+intent  set_reminder  (confidence 0.999, classified, cpu, 218.9 ms)
+  TIME  'em 20 minutos'  -> 2026-11-25 16:20 Wed
+
+$ make run TEXT="me lembra de pagar o aluguel"
+intent  set_reminder  (confidence 0.998, classified, cpu, 217.1 ms)
+  TASK  'pagar o aluguel'
+  missing: TIME
+```
+
+`create_note`: everything after the trigger ("cria uma nota:") is the note.
+
+```
+$ make run TEXT="cria uma nota: a senha do wifi mudou"
+intent  create_note  (confidence 0.998, classified, cpu, 204.6 ms)
+  NOTE  'a senha do wifi mudou'
+```
+
+`other`: no command of the assistant. The status is `fallback`.
+
+```
+$ make run TEXT="que horas são"
+intent  other  (confidence 0.999, fallback, cpu, 237.7 ms)
+```
+
+Two commands in one sentence: the intent is `other`, and the split head cuts the sentence into commands.
+
+```
+$ make run TEXT="coloca ovos na lista e me lembra de buscar as crianças amanhã às 17h"
+intent  other  (confidence 0.998, fallback, cpu, 214.9 ms)
+command 1: add_items
+  ITEM  'ovos'
+command 2: set_reminder
+  TASK  'buscar as crianças'
+  TIME  'amanhã às 17h'  -> 2026-11-26 17:00 Thu
+```
+
 Use the model from Python:
 
 ```python
