@@ -28,6 +28,7 @@ src/nlu/
   tokenizer.py + tokenizer.json            WordPiece with the `tokenizers` library (the vocabulary is committed)
   runtime.py pipeline.py                   inference: OpenVINO (GPU, joint.onnx) or onnxruntime (CPU, joint.int8.onnx); classify(text)
   bench.py time_bench.py golden.py         the bench and the golden fixture, on pipeline.classify
+  run.py                                   make run: the models on one text (or an interactive prompt)
 tests/                                     unit tests, model tests (marked `model`), fixtures
 out/                                       trained models (not in git): out/joint, out/time, out/onnx
 ```
@@ -50,6 +51,20 @@ make golden                   # refresh tests/fixtures/golden.json after a new t
 
 `TIME_FREEZE_LAYERS=6 make train-time` trains only the top layers, for a GPU that another program shares. `uv run python -m nlu.bench --html` also writes every test sentence to `out/report.html`.
 
+Try the trained models on your own text:
+
+```bash
+make run TEXT="me lembra de pagar a luz amanhã às 9"
+# intent  set_reminder  (confidence 0.999, classified, cpu, 1630.7 ms)
+#   TASK  'pagar a luz'
+#   TIME  'amanhã às 9'  -> 2026-11-26 09:00 Thu
+
+make run                                   # an interactive prompt: one sentence per line, an empty line ends
+make run TEXT="adiciona arroz e tira o leite" ARGS="--json"
+```
+
+`ARGS` takes `--json`, `--device auto|gpu|cpu`, `--model-dir DIR`, `--now 2026-11-25T16:00` (the "now" of the time parser) and `--verbose`. The first sentence takes about 1.5 s (the model loads); the next ones take a few ms.
+
 Use the model from Python:
 
 ```python
@@ -60,7 +75,7 @@ rt = Runtime("out/onnx", "cpu", 4)
 print(classify("adiciona 2 leites na lista de compras", rt))
 ```
 
-(See `tests/test_pipeline.py` and `tests/test_model.py` for the exact calls.)
+(See `src/nlu/run.py` and `tests/test_pipeline.py` for more.)
 
 ## Data and tests
 

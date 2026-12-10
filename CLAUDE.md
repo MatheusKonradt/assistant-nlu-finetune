@@ -9,6 +9,8 @@ This repo was cut out of a larger app (a chat assistant with a web service). The
 A `uv` project (Python 3.11+). The `train` dependency group has torch (about 5 GB); the first `make train` installs it. A GPU helps (an RTX 4060 trains the joint model in about 30 s), a CPU works but is slow.
 
 ```bash
+make run TEXT="me lembra de pagar a luz amanhã às 9"   # the trained models on one text: intent, slots, commands, times. No TEXT: interactive prompt
+                              # ARGS="--json | --device cpu | --now 2026-11-25T16:00 | --verbose | --model-dir DIR"
 make test                     # unit tests: no model, no network (about 10 s). Run before every commit
 make lint                     # ruff check src tests
 make train                    # joint model -> out/joint
@@ -56,6 +58,7 @@ src/nlu/
   rules.py       apply_rules (fixes after the heads), cut / split_commands (multi-command sentences)
   metrics.py     span precision, recall, F1; split scores
   bench.py golden.py           the bench; the golden fixture writer
+  run.py         make run: classify + the time parser on one text, printed for a person or as JSON (--json)
   time_data.py time_train.py time_export.py time_bench.py   the same steps for the time tagger
   timeparse/     tagger.py (ONNX run, parse(text, now)), lexicon.py (the time words and LABELS), resolve.py (labels -> datetime, plain code)
   textkey.py     fold(): lower case, no accents (keys for dedup and the lexicon)

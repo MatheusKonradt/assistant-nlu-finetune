@@ -1,7 +1,12 @@
-.PHONY: test test-model train export train-time export-time bench golden lint
+.PHONY: run test test-model train export train-time export-time bench golden lint
 
 export NLU_MODEL_DIR ?= $(CURDIR)/out/onnx
 UV := uv
+
+# Run the trained models on a text: make run TEXT="me lembra de pagar a luz amanhã às 9". No TEXT: an interactive prompt.
+# ARGS="--json", "--device cpu", "--now 2026-11-25T16:00", "--verbose" (see src/nlu/run.py)
+run:
+	$(UV) run python -m nlu.run $(ARGS) $(if $(TEXT),"$(TEXT)")
 
 # Unit tests: no model, no download (about 10 s)
 test:
