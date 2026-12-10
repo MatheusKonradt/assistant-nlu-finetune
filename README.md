@@ -37,12 +37,12 @@ out/                                       trained models (not in git): out/join
 
 Needs [uv](https://docs.astral.sh/uv/) and Python 3.11+. A GPU helps for training (numbers below are from an RTX 4060).
 
-The base model, [`neuralmind/bert-base-portuguese-cased`](https://huggingface.co/neuralmind/bert-base-portuguese-cased) (public, about 850 MB), downloads by itself on the first `make train` into the Hugging Face cache (`~/.cache/huggingface/hub`, or `$HF_HOME`). To download it first: `uv run --group train hf download neuralmind/bert-base-portuguese-cased`. See `CLAUDE.md`, "The base model".
+The base model, [`neuralmind/bert-base-portuguese-cased`](https://huggingface.co/neuralmind/bert-base-portuguese-cased) (public, about 850 MB), downloads by itself on the first `make train-nlu` into the Hugging Face cache (`~/.cache/huggingface/hub`, or `$HF_HOME`). To download it first: `uv run --group train hf download neuralmind/bert-base-portuguese-cased`. See `CLAUDE.md`, "The base model".
 
 ```bash
 make test                     # unit tests: no model, no download (about 10 s)
-make train                    # the first run installs torch (about 5 GB): out/joint (about 30 s on an RTX 4060)
-make export                   # out/onnx/joint.onnx (434 MB) and joint.int8.onnx (109 MB)
+make train-nlu                # the first run installs torch (about 5 GB): out/joint (about 30 s on an RTX 4060)
+make export-nlu               # out/onnx/joint.onnx (434 MB) and joint.int8.onnx (109 MB)
 make train-time export-time   # the time tagger: out/onnx/time.int8.onnx (about 1 minute on a GPU)
 make test-model               # parity with the golden fixture, OpenVINO on its CPU device, speed and memory
 make bench                    # load time, RAM, speed and accuracy, per device; then the time parser

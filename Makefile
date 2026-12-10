@@ -1,4 +1,4 @@
-.PHONY: run test test-model train export train-time export-time bench golden lint
+.PHONY: run test test-model train-nlu export-nlu train-time export-time bench golden lint
 
 export NLU_MODEL_DIR ?= $(CURDIR)/out/onnx
 UV := uv
@@ -12,16 +12,16 @@ run:
 test:
 	$(UV) run pytest -m "not model"
 
-# Parity with the golden fixture, speed and memory (needs make train export)
+# Parity with the golden fixture, speed and memory (needs make train-nlu export-nlu)
 test-model:
 	$(UV) run pytest -m model
 
 # Fine-tune the joint model (intent, slots, split). The first run installs torch (about 5 GB). Output: out/joint
-train:
+train-nlu:
 	$(UV) run --group train python -m nlu.train
 
 # Export to ONNX: out/onnx/joint.onnx and joint.int8.onnx
-export:
+export-nlu:
 	$(UV) run --group train python -m nlu.export
 
 # Fine-tune the time-phrase tagger. TIME_FREEZE_LAYERS=6 trains only the top layers (less GPU memory)

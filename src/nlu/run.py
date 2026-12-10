@@ -111,7 +111,7 @@ def main(argv: list[str] | None = None) -> int:
 
     logging.basicConfig(level=logging.INFO if a.verbose else logging.CRITICAL, format="%(levelname)s %(name)s: %(message)s")
     if not os.path.exists(os.path.join(a.model_dir, "joint.int8.onnx")) and not os.path.exists(os.path.join(a.model_dir, "joint.onnx")):
-        print(f"no model in {a.model_dir}: run make train export, or set NLU_MODEL_DIR / --model-dir", file=sys.stderr)
+        print(f"no model in {a.model_dir}: run make train-nlu export-nlu, or set NLU_MODEL_DIR / --model-dir", file=sys.stderr)
         return 1
     rt = Runtime(a.model_dir, a.device, 4)
     time_rt = TimeRuntime(a.model_dir, 2)

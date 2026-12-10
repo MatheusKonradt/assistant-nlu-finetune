@@ -6,15 +6,15 @@ This repo was cut out of a larger app (a chat assistant with a web service). The
 
 ## Commands
 
-A `uv` project (Python 3.11+). The `train` dependency group has torch (about 5 GB); the first `make train` installs it. A GPU helps (an RTX 4060 trains the joint model in about 30 s), a CPU works but is slow.
+A `uv` project (Python 3.11+). The `train` dependency group has torch (about 5 GB); the first `make train-nlu` installs it. A GPU helps (an RTX 4060 trains the joint model in about 30 s), a CPU works but is slow.
 
 ```bash
 make run TEXT="me lembra de pagar a luz amanhã às 9"   # the trained models on one text: intent, slots, commands, times. No TEXT: interactive prompt
                               # ARGS="--json | --device cpu | --now 2026-11-25T16:00 | --verbose | --model-dir DIR"
 make test                     # unit tests: no model, no network (about 10 s). Run before every commit
 make lint                     # ruff check src tests
-make train                    # joint model -> out/joint
-make export                   # out/onnx/joint.onnx (32-bit, for OpenVINO on an Intel GPU) and joint.int8.onnx (8-bit, for onnxruntime on the CPU)
+make train-nlu                # joint model -> out/joint
+make export-nlu               # out/onnx/joint.onnx (32-bit, for OpenVINO on an Intel GPU) and joint.int8.onnx (8-bit, for onnxruntime on the CPU)
 make train-time               # time tagger -> out/time. TIME_FREEZE_LAYERS=6 trains only the top layers (less GPU memory)
 make export-time              # out/onnx/time.int8.onnx
 make test-model               # tests marked `model`: parity with tests/fixtures/golden.json, speed, memory (skipped without out/onnx)
@@ -29,7 +29,7 @@ uv run python -m nlu.bench --html   # also every test sentence, gold and predict
 
 Both models start from BERTimbau Base: [`neuralmind/bert-base-portuguese-cased`](https://huggingface.co/neuralmind/bert-base-portuguese-cased) on the Hugging Face Hub (public, no account or token needed). The name is `BASE` in `train.py` and `time_train.py`.
 
-- **Automatic:** `make train` and `make train-time` call `from_pretrained(BASE)`, which downloads the model on the first run. Nothing else to do.
+- **Automatic:** `make train-nlu` and `make train-time` call `from_pretrained(BASE)`, which downloads the model on the first run. Nothing else to do.
 - **Where it goes:** the Hugging Face cache, `~/.cache/huggingface/hub/models--neuralmind--bert-base-portuguese-cased` (about 850 MB: `config.json`, `vocab.txt`, the tokenizer files, and the weights as `pytorch_model.bin` and `model.safetensors`). Set `HF_HOME` to move the cache (for example to a bigger disk).
 - **Download first** (for example before you go offline). The `hf` command comes with the `train` group:
 
@@ -37,11 +37,11 @@ Both models start from BERTimbau Base: [`neuralmind/bert-base-portuguese-cased`]
   uv run --group train hf download neuralmind/bert-base-portuguese-cased
   ```
 
-  Then train with no network: `HF_HUB_OFFLINE=1 make train`.
+  Then train with no network: `HF_HUB_OFFLINE=1 make train-nlu`.
 - **From a local folder:** download to a folder (`hf download neuralmind/bert-base-portuguese-cased --local-dir models/bertimbau`) and set `BASE` to that path in both training files. Do not commit the folder.
 - **Inference does not need the base model:** the ONNX files hold the fine-tuned weights, and `src/nlu/tokenizer.json` (committed) is the BERTimbau vocabulary. `make test` needs no download at all.
 
-To try another base model, change `BASE` in both files. A model with another vocabulary also needs a new `src/nlu/tokenizer.json`: after `make train`, copy `out/joint/tokenizer.json` (the training saves the fast tokenizer there) to `src/nlu/tokenizer.json`. Then `make export golden test-model`.
+To try another base model, change `BASE` in both files. A model with another vocabulary also needs a new `src/nlu/tokenizer.json`: after `make train-nlu`, copy `out/joint/tokenizer.json` (the training saves the fast tokenizer there) to `src/nlu/tokenizer.json`. Then `make export-nlu golden test-model`.
 
 ## Architecture
 
@@ -99,7 +99,7 @@ To add training data:
 2. New words: add them to `POOLS["train"]`. Add a few others to `POOLS["new"]` so the unseen test grows too.
 3. A new slot type or intent: change `labels.py` (`SLOTS`, `INTENTS`, `INTENT_SLOTS`), add the placeholder in `_fill`, add frames, and add hand-written test rows to `_REAL`. The number of labels changes the size of the heads, so train again from the base model.
 4. A hand-written test sentence: add it to `_REAL` as `(intent, text, [(slot, value), ...])`, values in order of appearance (`locate` finds the offsets). Do not add it to the frames: it is a test.
-5. Run `make test` (the tests check that every label is in the data, that the spans fit the words, and that no test sentence is in training). Then `make train export golden test-model bench`, and compare the bench with the numbers before the change.
+5. Run `make test` (the tests check that every label is in the data, that the spans fit the words, and that no test sentence is in training). Then `make train-nlu export-nlu golden test-model bench`, and compare the bench with the numbers before the change.
 
 ### Time tagger (`time_data.py`)
 

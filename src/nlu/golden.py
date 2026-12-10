@@ -1,7 +1,7 @@
 """Writes tests/fixtures/golden.json: what nlu.pipeline.classify (the 8-bit joint model, on the CPU) gives for the test sentences.
 The model tests compare the pipeline against it: the same word pieces, intent, slots and commands. Refresh it after a new training.
 
-    uv run python -m nlu.golden       # needs out/onnx/joint.int8.onnx (make train, then make export)
+    uv run python -m nlu.golden       # needs out/onnx/joint.int8.onnx (make train-nlu, then make export-nlu)
 """
 
 import json

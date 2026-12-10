@@ -140,7 +140,7 @@ def main(argv: list[str]) -> int:
     model_dir = os.environ.get("NLU_MODEL_DIR", "out/onnx")
     devices = available(model_dir)
     if not devices:
-        print(f"no model file in {model_dir}: train and export first (make train, make export)")
+        print(f"no model file in {model_dir}: train and export first (make train-nlu export-nlu)")
         return 1
     html = None
     if "--html" in argv:

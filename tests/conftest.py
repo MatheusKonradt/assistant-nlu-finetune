@@ -13,7 +13,7 @@ def pytest_collection_modifyitems(config, items):
     no_model = not (MODEL_DIR / "joint.int8.onnx").exists()
     for item in items:
         if "model" in item.keywords and no_model:
-            item.add_marker(pytest.mark.skip(reason=f"no model files in {MODEL_DIR} (make train, make export)"))
+            item.add_marker(pytest.mark.skip(reason=f"no model files in {MODEL_DIR} (make train-nlu export-nlu)"))
 
 
 @pytest.fixture(scope="session")
