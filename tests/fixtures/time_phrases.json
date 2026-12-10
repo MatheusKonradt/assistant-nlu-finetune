@@ -1,0 +1,838 @@
+{
+ "now": "2026-11-25T16:00:00-03:00",
+ "note": "hand-written phrases and the times they mean, for a Wednesday 16:00 in America/Sao_Paulo; never used for training (spec time-parser FR-11)",
+ "phrases": [
+  {
+   "text": "em 5 horas",
+   "local": "2026-11-25 21:00"
+  },
+  {
+   "text": "em 2 horas",
+   "local": "2026-11-25 18:00"
+  },
+  {
+   "text": "daqui a 30 minutos",
+   "local": "2026-11-25 16:30"
+  },
+  {
+   "text": "daqui a 10 minutos",
+   "local": "2026-11-25 16:10"
+  },
+  {
+   "text": "em 15 minutos",
+   "local": "2026-11-25 16:15"
+  },
+  {
+   "text": "em 1 hora",
+   "local": "2026-11-25 17:00"
+  },
+  {
+   "text": "em uma hora",
+   "local": "2026-11-25 17:00"
+  },
+  {
+   "text": "em meia hora",
+   "local": "2026-11-25 16:30"
+  },
+  {
+   "text": "daqui a meia hora",
+   "local": "2026-11-25 16:30"
+  },
+  {
+   "text": "em uma hora e meia",
+   "local": "2026-11-25 17:30"
+  },
+  {
+   "text": "em 2 horas e meia",
+   "local": "2026-11-25 18:30"
+  },
+  {
+   "text": "em 3 horas",
+   "local": "2026-11-25 19:00"
+  },
+  {
+   "text": "em 45 minutos",
+   "local": "2026-11-25 16:45"
+  },
+  {
+   "text": "daqui a 20 minutos",
+   "local": "2026-11-25 16:20"
+  },
+  {
+   "text": "dentro de 2 horas",
+   "local": "2026-11-25 18:00"
+  },
+  {
+   "text": "dentro de 3 dias",
+   "local": "2026-11-28 16:00"
+  },
+  {
+   "text": "em 2 dias",
+   "local": "2026-11-27 16:00"
+  },
+  {
+   "text": "em 1 dia",
+   "local": "2026-11-26 16:00"
+  },
+  {
+   "text": "em um dia",
+   "local": "2026-11-26 16:00"
+  },
+  {
+   "text": "em 1 semana",
+   "local": "2026-12-02 16:00"
+  },
+  {
+   "text": "em duas semanas",
+   "local": "2026-12-09 16:00"
+  },
+  {
+   "text": "em 1 mês",
+   "local": "2026-12-25 16:00"
+  },
+  {
+   "text": "em 2 meses",
+   "local": "2027-01-25 16:00"
+  },
+  {
+   "text": "em 90 minutos",
+   "local": "2026-11-25 17:30"
+  },
+  {
+   "text": "em 120 minutos",
+   "local": "2026-11-25 18:00"
+  },
+  {
+   "text": "em 24 horas",
+   "local": "2026-11-26 16:00"
+  },
+  {
+   "text": "em 12 horas",
+   "local": "2026-11-26 04:00"
+  },
+  {
+   "text": "em vinte minutos",
+   "local": "2026-11-25 16:20"
+  },
+  {
+   "text": "em trinta minutos",
+   "local": "2026-11-25 16:30"
+  },
+  {
+   "text": "em cinco minutos",
+   "local": "2026-11-25 16:05"
+  },
+  {
+   "text": "em dez minutos",
+   "local": "2026-11-25 16:10"
+  },
+  {
+   "text": "em quinze minutos",
+   "local": "2026-11-25 16:15"
+  },
+  {
+   "text": "daqui a duas horas",
+   "local": "2026-11-25 18:00"
+  },
+  {
+   "text": "daqui a quatro horas",
+   "local": "2026-11-25 20:00"
+  },
+  {
+   "text": "daqui a 6 horas",
+   "local": "2026-11-25 22:00"
+  },
+  {
+   "text": "em 8 horas",
+   "local": "2026-11-26 00:00"
+  },
+  {
+   "text": "em dois dias",
+   "local": "2026-11-27 16:00"
+  },
+  {
+   "text": "em 5 min",
+   "local": "2026-11-25 16:05"
+  },
+  {
+   "text": "em 1 minuto",
+   "local": "2026-11-25 16:01"
+  },
+  {
+   "text": "daqui a 1 hora e meia",
+   "local": "2026-11-25 17:30"
+  },
+  {
+   "text": "em 25 minutos",
+   "local": "2026-11-25 16:25"
+  },
+  {
+   "text": "em vinte e cinco minutos",
+   "local": "2026-11-25 16:25"
+  },
+  {
+   "text": "em 7 dias",
+   "local": "2026-12-02 16:00"
+  },
+  {
+   "text": "em 10 dias",
+   "local": "2026-12-05 16:00"
+  },
+  {
+   "text": "em 3 semanas",
+   "local": "2026-12-16 16:00"
+  },
+  {
+   "text": "dentro de 1 semana",
+   "local": "2026-12-02 16:00"
+  },
+  {
+   "text": "daqui a 2 semanas",
+   "local": "2026-12-09 16:00"
+  },
+  {
+   "text": "em 4 horas",
+   "local": "2026-11-25 20:00"
+  },
+  {
+   "text": "em 9 horas",
+   "local": "2026-11-26 01:00"
+  },
+  {
+   "text": "daqui a 15 minutos",
+   "local": "2026-11-25 16:15"
+  },
+  {
+   "text": "daqui a 5 minutos",
+   "local": "2026-11-25 16:05"
+  },
+  {
+   "text": "Em 3 horas",
+   "local": "2026-11-25 19:00"
+  },
+  {
+   "text": "EM 2 HORAS",
+   "local": "2026-11-25 18:00"
+  },
+  {
+   "text": "amanhã",
+   "local": "2026-11-26 09:00"
+  },
+  {
+   "text": "amanha",
+   "local": "2026-11-26 09:00"
+  },
+  {
+   "text": "amanhã às 9",
+   "local": "2026-11-26 09:00"
+  },
+  {
+   "text": "amanhã às 15h",
+   "local": "2026-11-26 15:00"
+  },
+  {
+   "text": "amanhã às 8h30",
+   "local": "2026-11-26 08:30"
+  },
+  {
+   "text": "amanhã às 18:30",
+   "local": "2026-11-26 18:30"
+  },
+  {
+   "text": "amanhã às 14 horas",
+   "local": "2026-11-26 14:00"
+  },
+  {
+   "text": "amanhã de manhã",
+   "local": "2026-11-26 09:00"
+  },
+  {
+   "text": "amanhã à tarde",
+   "local": "2026-11-26 15:00"
+  },
+  {
+   "text": "amanhã à noite",
+   "local": "2026-11-26 20:00"
+  },
+  {
+   "text": "amanhã às 9 da manhã",
+   "local": "2026-11-26 09:00"
+  },
+  {
+   "text": "amanhã às 3 da tarde",
+   "local": "2026-11-26 15:00"
+  },
+  {
+   "text": "amanhã às 9 da noite",
+   "local": "2026-11-26 21:00"
+  },
+  {
+   "text": "amanhã meio-dia",
+   "local": "2026-11-26 12:00"
+  },
+  {
+   "text": "amanhã ao meio-dia",
+   "local": "2026-11-26 12:00"
+  },
+  {
+   "text": "depois de amanhã",
+   "local": "2026-11-27 09:00"
+  },
+  {
+   "text": "depois de amanhã às 10",
+   "local": "2026-11-27 10:00"
+  },
+  {
+   "text": "depois de amanhã à noite",
+   "local": "2026-11-27 20:00"
+  },
+  {
+   "text": "hoje à noite",
+   "local": "2026-11-25 20:00"
+  },
+  {
+   "text": "hoje às 18h",
+   "local": "2026-11-25 18:00"
+  },
+  {
+   "text": "hoje às 17:30",
+   "local": "2026-11-25 17:30"
+  },
+  {
+   "text": "hoje às 20",
+   "local": "2026-11-25 20:00"
+  },
+  {
+   "text": "hoje às 8 da noite",
+   "local": "2026-11-25 20:00"
+  },
+  {
+   "text": "hoje às 9",
+   "local": "2026-11-25 09:00"
+  },
+  {
+   "text": "hoje de manhã",
+   "local": "2026-11-25 09:00"
+  },
+  {
+   "text": "hoje à tarde",
+   "local": "2026-11-25 15:00"
+  },
+  {
+   "text": "hoje às 3 da tarde",
+   "local": "2026-11-25 15:00"
+  },
+  {
+   "text": "hoje às 19h45",
+   "local": "2026-11-25 19:45"
+  },
+  {
+   "text": "hoje às 22h",
+   "local": "2026-11-25 22:00"
+  },
+  {
+   "text": "amanhã às 7 e meia",
+   "local": "2026-11-26 07:30"
+  },
+  {
+   "text": "amanhã às 9 e quinze",
+   "local": "2026-11-26 09:15"
+  },
+  {
+   "text": "amanhã às 10 e quarenta e cinco",
+   "local": "2026-11-26 10:45"
+  },
+  {
+   "text": "amanhã às 6h",
+   "local": "2026-11-26 06:00"
+  },
+  {
+   "text": "amanhã às 12h",
+   "local": "2026-11-26 12:00"
+  },
+  {
+   "text": "amanhã de madrugada",
+   "local": "2026-11-26 05:00"
+  },
+  {
+   "text": "amanhã às 5 da madrugada",
+   "local": "2026-11-26 05:00"
+  },
+  {
+   "text": "amanha as 9",
+   "local": "2026-11-26 09:00"
+  },
+  {
+   "text": "amanha as 14h30",
+   "local": "2026-11-26 14:30"
+  },
+  {
+   "text": "amanha as 21",
+   "local": "2026-11-26 21:00"
+  },
+  {
+   "text": "Amanhã às 9",
+   "local": "2026-11-26 09:00"
+  },
+  {
+   "text": "segunda",
+   "local": "2026-11-30 09:00"
+  },
+  {
+   "text": "segunda-feira",
+   "local": "2026-11-30 09:00"
+  },
+  {
+   "text": "terça",
+   "local": "2026-12-01 09:00"
+  },
+  {
+   "text": "terça-feira",
+   "local": "2026-12-01 09:00"
+  },
+  {
+   "text": "quarta",
+   "local": "2026-12-02 09:00"
+  },
+  {
+   "text": "quarta-feira",
+   "local": "2026-12-02 09:00"
+  },
+  {
+   "text": "quinta",
+   "local": "2026-11-26 09:00"
+  },
+  {
+   "text": "quinta-feira",
+   "local": "2026-11-26 09:00"
+  },
+  {
+   "text": "sexta",
+   "local": "2026-11-27 09:00"
+  },
+  {
+   "text": "sexta-feira",
+   "local": "2026-11-27 09:00"
+  },
+  {
+   "text": "sábado",
+   "local": "2026-11-28 09:00"
+  },
+  {
+   "text": "sabado",
+   "local": "2026-11-28 09:00"
+  },
+  {
+   "text": "domingo",
+   "local": "2026-11-29 09:00"
+  },
+  {
+   "text": "sexta às 15h30",
+   "local": "2026-11-27 15:30"
+  },
+  {
+   "text": "SEXTA ÀS 15H30",
+   "local": "2026-11-27 15:30"
+  },
+  {
+   "text": "sexta às 9",
+   "local": "2026-11-27 09:00"
+  },
+  {
+   "text": "sexta à noite",
+   "local": "2026-11-27 20:00"
+  },
+  {
+   "text": "sexta de manhã",
+   "local": "2026-11-27 09:00"
+  },
+  {
+   "text": "sexta à tarde",
+   "local": "2026-11-27 15:00"
+  },
+  {
+   "text": "segunda às 8",
+   "local": "2026-11-30 08:00"
+  },
+  {
+   "text": "segunda de manhã",
+   "local": "2026-11-30 09:00"
+  },
+  {
+   "text": "segunda que vem",
+   "local": "2026-11-30 09:00"
+  },
+  {
+   "text": "sexta que vem",
+   "local": "2026-11-27 09:00"
+  },
+  {
+   "text": "próxima segunda",
+   "local": "2026-11-30 09:00"
+  },
+  {
+   "text": "próxima sexta às 10h",
+   "local": "2026-11-27 10:00"
+  },
+  {
+   "text": "terça às 14h",
+   "local": "2026-12-01 14:00"
+  },
+  {
+   "text": "quinta às 18:00",
+   "local": "2026-11-26 18:00"
+  },
+  {
+   "text": "sábado às 10 da manhã",
+   "local": "2026-11-28 10:00"
+  },
+  {
+   "text": "sábado à noite",
+   "local": "2026-11-28 20:00"
+  },
+  {
+   "text": "domingo às 11h",
+   "local": "2026-11-29 11:00"
+  },
+  {
+   "text": "domingo de manhã",
+   "local": "2026-11-29 09:00"
+  },
+  {
+   "text": "quarta às 10h",
+   "local": "2026-12-02 10:00"
+  },
+  {
+   "text": "quarta à tarde",
+   "local": "2026-12-02 15:00"
+  },
+  {
+   "text": "quinta às 7 da noite",
+   "local": "2026-11-26 19:00"
+  },
+  {
+   "text": "terça às 13h",
+   "local": "2026-12-01 13:00"
+  },
+  {
+   "text": "segunda-feira às 9h",
+   "local": "2026-11-30 09:00"
+  },
+  {
+   "text": "sexta-feira às 17h",
+   "local": "2026-11-27 17:00"
+  },
+  {
+   "text": "sábado às 21h",
+   "local": "2026-11-28 21:00"
+  },
+  {
+   "text": "dia 30",
+   "local": "2026-11-30 09:00"
+  },
+  {
+   "text": "dia 26",
+   "local": "2026-11-26 09:00"
+  },
+  {
+   "text": "dia 25",
+   "local": "2026-11-25 09:00"
+  },
+  {
+   "text": "dia 5",
+   "local": "2026-12-05 09:00"
+  },
+  {
+   "text": "dia 1",
+   "local": "2026-12-01 09:00"
+  },
+  {
+   "text": "dia 10",
+   "local": "2026-12-10 09:00"
+  },
+  {
+   "text": "dia 15",
+   "local": "2026-12-15 09:00"
+  },
+  {
+   "text": "dia 31",
+   "local": "2026-12-31 09:00"
+  },
+  {
+   "text": "15/12",
+   "local": "2026-12-15 09:00"
+  },
+  {
+   "text": "25/12",
+   "local": "2026-12-25 09:00"
+  },
+  {
+   "text": "1/12",
+   "local": "2026-12-01 09:00"
+  },
+  {
+   "text": "5/12",
+   "local": "2026-12-05 09:00"
+  },
+  {
+   "text": "31/12",
+   "local": "2026-12-31 09:00"
+  },
+  {
+   "text": "1/1",
+   "local": "2027-01-01 09:00"
+  },
+  {
+   "text": "10/11",
+   "local": "2027-11-10 09:00"
+  },
+  {
+   "text": "24/11",
+   "local": "2027-11-24 09:00"
+  },
+  {
+   "text": "26/11",
+   "local": "2026-11-26 09:00"
+  },
+  {
+   "text": "15/12/2026",
+   "local": "2026-12-15 09:00"
+  },
+  {
+   "text": "1/1/2027",
+   "local": "2027-01-01 09:00"
+  },
+  {
+   "text": "15 de dezembro",
+   "local": "2026-12-15 09:00"
+  },
+  {
+   "text": "25 de dezembro",
+   "local": "2026-12-25 09:00"
+  },
+  {
+   "text": "10 de novembro",
+   "local": "2027-11-10 09:00"
+  },
+  {
+   "text": "1 de janeiro",
+   "local": "2027-01-01 09:00"
+  },
+  {
+   "text": "dia 20 de dezembro",
+   "local": "2026-12-20 09:00"
+  },
+  {
+   "text": "dia 3 de dezembro às 14h",
+   "local": "2026-12-03 14:00"
+  },
+  {
+   "text": "15/12 às 10h",
+   "local": "2026-12-15 10:00"
+  },
+  {
+   "text": "25/12 às 20h",
+   "local": "2026-12-25 20:00"
+  },
+  {
+   "text": "dia 28 às 9",
+   "local": "2026-11-28 09:00"
+  },
+  {
+   "text": "dia 7 às 15h30",
+   "local": "2026-12-07 15:30"
+  },
+  {
+   "text": "dia 12 de janeiro",
+   "local": "2027-01-12 09:00"
+  },
+  {
+   "text": "dia 5 de março",
+   "local": "2027-03-05 09:00"
+  },
+  {
+   "text": "8 de fevereiro",
+   "local": "2027-02-08 09:00"
+  },
+  {
+   "text": "29 de fevereiro",
+   "local": "2028-02-29 09:00"
+  },
+  {
+   "text": "20/12",
+   "local": "2026-12-20 09:00"
+  },
+  {
+   "text": "dia 27",
+   "local": "2026-11-27 09:00"
+  },
+  {
+   "text": "às 17",
+   "local": "2026-11-25 17:00"
+  },
+  {
+   "text": "às 17h",
+   "local": "2026-11-25 17:00"
+  },
+  {
+   "text": "às 18h30",
+   "local": "2026-11-25 18:30"
+  },
+  {
+   "text": "às 5",
+   "local": "2026-11-25 17:00"
+  },
+  {
+   "text": "às 6",
+   "local": "2026-11-25 18:00"
+  },
+  {
+   "text": "às 3",
+   "local": "2026-11-26 03:00"
+  },
+  {
+   "text": "às 4",
+   "local": "2026-11-26 04:00"
+  },
+  {
+   "text": "às 9",
+   "local": "2026-11-25 21:00"
+  },
+  {
+   "text": "às 10",
+   "local": "2026-11-25 22:00"
+  },
+  {
+   "text": "às 11",
+   "local": "2026-11-25 23:00"
+  },
+  {
+   "text": "às 12",
+   "local": "2026-11-26 12:00"
+  },
+  {
+   "text": "às 15",
+   "local": "2026-11-26 15:00"
+  },
+  {
+   "text": "às 16",
+   "local": "2026-11-26 16:00"
+  },
+  {
+   "text": "às 20",
+   "local": "2026-11-25 20:00"
+  },
+  {
+   "text": "às 22h",
+   "local": "2026-11-25 22:00"
+  },
+  {
+   "text": "às 7 da manhã",
+   "local": "2026-11-26 07:00"
+  },
+  {
+   "text": "às 8 da noite",
+   "local": "2026-11-25 20:00"
+  },
+  {
+   "text": "às 3 da tarde",
+   "local": "2026-11-26 15:00"
+  },
+  {
+   "text": "às 6 da tarde",
+   "local": "2026-11-25 18:00"
+  },
+  {
+   "text": "às 10 da noite",
+   "local": "2026-11-25 22:00"
+  },
+  {
+   "text": "às 11 da manhã",
+   "local": "2026-11-26 11:00"
+  },
+  {
+   "text": "meio-dia",
+   "local": "2026-11-26 12:00"
+  },
+  {
+   "text": "meia-noite",
+   "local": "2026-11-26 00:00"
+  },
+  {
+   "text": "de manhã",
+   "local": "2026-11-26 09:00"
+  },
+  {
+   "text": "à tarde",
+   "local": "2026-11-26 15:00"
+  },
+  {
+   "text": "à noite",
+   "local": "2026-11-25 20:00"
+  },
+  {
+   "text": "de madrugada",
+   "local": "2026-11-26 05:00"
+  },
+  {
+   "text": "às 18:45",
+   "local": "2026-11-25 18:45"
+  },
+  {
+   "text": "às 21h15",
+   "local": "2026-11-25 21:15"
+  },
+  {
+   "text": "18h",
+   "local": "2026-11-25 18:00"
+  },
+  {
+   "text": "17:30",
+   "local": "2026-11-25 17:30"
+  },
+  {
+   "text": "20h",
+   "local": "2026-11-25 20:00"
+  },
+  {
+   "text": "às 8h",
+   "local": "2026-11-25 20:00"
+  },
+  {
+   "text": "às 1",
+   "local": "2026-11-26 01:00"
+  },
+  {
+   "text": "às 2",
+   "local": "2026-11-26 02:00"
+  },
+  {
+   "text": "às 7",
+   "local": "2026-11-25 19:00"
+  },
+  {
+   "text": "às 7h30",
+   "local": "2026-11-25 19:30"
+  },
+  {
+   "text": "às 11h",
+   "local": "2026-11-25 23:00"
+  },
+  {
+   "text": "às 14h",
+   "local": "2026-11-26 14:00"
+  },
+  {
+   "text": "às 19h",
+   "local": "2026-11-25 19:00"
+  },
+  {
+   "text": "às 23h",
+   "local": "2026-11-25 23:00"
+  },
+  {
+   "text": "às 0h",
+   "local": "2026-11-26 00:00"
+  }
+ ]
+}

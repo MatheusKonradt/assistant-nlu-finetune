@@ -1,0 +1,40 @@
+[project]
+name = "nlu"
+version = "0.1.0"
+description = "Fine-tuning of BERTimbau for a Portuguese assistant: a joint model (intent, slots, split) and a time-phrase tagger, with ONNX export and bench"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+# What inference, the bench and the tests need. No torch.
+serve = [
+  "numpy>=1.26",
+  "onnxruntime>=1.21",
+  "openvino>=2025.0",
+  "tokenizers>=0.20",
+]
+# Training and export of the model (about 5 GB with torch): `uv sync --group train`.
+train = ["torch", "transformers", "accelerate", "onnx", "onnxruntime"]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[tool.uv]
+default-groups = ["serve", "dev"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nlu"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["model: needs the exported model files (nlu/out/onnx)"]
+
+[tool.ruff]
+line-length = 160
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = ["E731", "E741", "B905", "B007", "B023", "E501"]
