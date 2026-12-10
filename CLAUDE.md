@@ -23,6 +23,24 @@ uv run python -m nlu.bench --html   # also every test sentence, gold and predict
 
 `NLU_MODEL_DIR` (default `out/onnx`) is where inference, `test-model` and `bench` read the ONNX files. `out/` is not in git.
 
+## The base model
+
+Both models start from BERTimbau Base: [`neuralmind/bert-base-portuguese-cased`](https://huggingface.co/neuralmind/bert-base-portuguese-cased) on the Hugging Face Hub (public, no account or token needed). The name is `BASE` in `train.py` and `time_train.py`.
+
+- **Automatic:** `make train` and `make train-time` call `from_pretrained(BASE)`, which downloads the model on the first run. Nothing else to do.
+- **Where it goes:** the Hugging Face cache, `~/.cache/huggingface/hub/models--neuralmind--bert-base-portuguese-cased` (about 850 MB: `config.json`, `vocab.txt`, the tokenizer files, and the weights as `pytorch_model.bin` and `model.safetensors`). Set `HF_HOME` to move the cache (for example to a bigger disk).
+- **Download first** (for example before you go offline). The `hf` command comes with the `train` group:
+
+  ```bash
+  uv run --group train hf download neuralmind/bert-base-portuguese-cased
+  ```
+
+  Then train with no network: `HF_HUB_OFFLINE=1 make train`.
+- **From a local folder:** download to a folder (`hf download neuralmind/bert-base-portuguese-cased --local-dir models/bertimbau`) and set `BASE` to that path in both training files. Do not commit the folder.
+- **Inference does not need the base model:** the ONNX files hold the fine-tuned weights, and `src/nlu/tokenizer.json` (committed) is the BERTimbau vocabulary. `make test` needs no download at all.
+
+To try another base model, change `BASE` in both files. A model with another vocabulary also needs a new `src/nlu/tokenizer.json`: after `make train`, copy `out/joint/tokenizer.json` (the training saves the fast tokenizer there) to `src/nlu/tokenizer.json`. Then `make export golden test-model`.
+
 ## Architecture
 
 ```
